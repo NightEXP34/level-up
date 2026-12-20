@@ -55,6 +55,8 @@ An AI agent initializes the workspace in five steps (`rules/ONBOARDING.md`):
 
 ## Campaign Cartridges
 
+Campaigns are designed as multi-month branching curricula (12–20+ stages per Anchor campaign) governed by `rules/CURRICULUM_RULES.md`.
+
 A campaign is a self-contained folder in `packs/campaigns/<slug>/` with zero user state, so it can be zipped and shared:
 
 ```text

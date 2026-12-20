@@ -96,11 +96,12 @@ Supported backends: local OpenAI-compatible server (Ollama, llama.cpp, vLLM), cl
 
 ## Step 4: Campaign Generation
 
-1. Generate one or more campaigns inside `packs/campaigns/<campaign_slug>/` following `rules/CURRICULUM_RULES.md` exactly (grounding tier, self-test gate, visual authoring rules).
-2. Run the mandatory validation gate:
+1. Propose a complete multi-month track & stage blueprint (12–20+ stages for Anchor campaigns, 10–15+ stages for Side-Quest campaigns, starting from true foundations per `state/LEARNER_STATE.md`) and confirm scope with the user BEFORE generating any files. Do not stop at a 3–4 stage stub unless the user explicitly requests a mini sprint.
+2. Generate one or more campaigns inside `packs/campaigns/<campaign_slug>/` following `rules/CURRICULUM_RULES.md` exactly (grounding tier, self-test gate, visual authoring rules, and anti-shallow-pack standards).
+3. Run the mandatory validation gate:
 
 ```bash
-level-up validate --all
+level-up validate --all --self-test
 ```
 
 Setup is not complete until this exits with zero errors.

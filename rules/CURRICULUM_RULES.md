@@ -49,7 +49,31 @@ Prefer programmatic diagrams over freeform AI image generation: Mermaid, Graphvi
 
 Generated practice workspaces must include configuration hints (e.g., `.aiexclude` files or editor settings guidance) that encourage learners to disable inline AI code completion during hands-on drills.
 
-## 6. Required File Structures
+## 6. Curriculum Depth & Anti-Shallow-Pack Standards
+
+### No Shallow Stubs
+
+Never generate a 3–4 stage "toy" campaign for a real learner unless the user explicitly asks for a mini sprint or demo. Real campaigns must be structured as multi-month learning arcs aligned to the user's `state/LEARNER_STATE.md`.
+
+### Minimum Scope Benchmarks
+
+- **Anchor / Main Quest Campaign:** 12–20+ stages across 4–5 progressive tracks (fundamentals -> core mechanics -> systems/hardware/applied mastery -> trade-offs & capstone; designed for 2–4 months at 30–60 min/day).
+- **Side-Quest Campaign:** 10–15+ stages across 3–4 progressive tracks starting from genuine entry-level basics (e.g., `print`/variables/control flow for bare-metal coding) up to independent fluency and debugging.
+
+### Per-Stage Depth Requirements
+
+- `concept_card.md`: Must teach a real mental model — intuition, concrete analogy, mechanism, edge-case/pitfall, and cost/trade-off summary (never thin 3-bullet summaries).
+- `prompt.md`: Explicit task spec with exact signatures/schemas, concrete examples, edge cases, and constraints.
+- `starter/`: Clean bare-metal scaffolding (or realistic broken code for bug-hunt stages); never leaks solutions.
+- `tests/`: Must cover happy paths, boundary conditions, empty/invalid inputs, and core invariants (not a single trivial assertion).
+- `ground_truth.md`: Substantive, domain-accurate `Core Concepts Required`, `Red Flags / Common Misconceptions`, and `Follow-Up Probe`.
+- **Visuals:** Every visually/structurally dense track must include at least one programmatic diagram (`assets/*.png`) with legible, non-overlapping labels.
+
+### Chunked Authoring Workflow
+
+Author multi-month campaigns in cohesive track-by-track batches (3–4 stages per batch), validating each batch incrementally, and finish with `level-up validate --all --self-test`.
+
+## 7. Required File Structures
 
 All packs must validate against `core/schemas/campaign.py`.
 
