@@ -36,6 +36,7 @@ from core.tui.theme_loader import (
     load_theme_css,
     validate_theme_file,
 )
+from core.tui.ui_loader import list_available_ui_packs, load_ui_app, validate_ui_pack
 
 app = typer.Typer(
     name="level-up",
@@ -51,6 +52,9 @@ app.add_typer(pack_app, name="pack")
 theme_app = typer.Typer(help="List, validate, and activate custom UI themes.")
 app.add_typer(theme_app, name="theme")
 
+ui_app = typer.Typer(help="List, validate, and activate modular UI packs.")
+app.add_typer(ui_app, name="ui")
+
 
 def main() -> None:
     app()
@@ -59,9 +63,13 @@ def main() -> None:
 @app.callback()
 def root(ctx: typer.Context) -> None:
     if ctx.invoked_subcommand is None:
-        from core.tui.app import LevelUpApp
+        from core.runtime import LevelUpRuntime
 
-        LevelUpApp(paths=get_paths()).run()
+        runtime = LevelUpRuntime(paths=get_paths())
+        app_instance, warn = load_ui_app(runtime)
+        if warn:
+            console.print(f"[yellow]{warn}[/yellow]")
+        app_instance.run()
 
 
 def _render_validation_results(results: list[CampaignValidationResult]) -> None:
@@ -184,6 +192,18 @@ def doctor() -> None:
     else:
         theme_cell = f"{config.ui_theme} [green]valid[/green]"
     table.add_row("Active UI theme", theme_cell)
+
+    pack_name = config.ui_pack
+    if pack_name == "default":
+        pack_cell = "default [green]valid[/green]"
+    else:
+        pack_dir = paths.ui_pack_dir / pack_name
+        valid, err = validate_ui_pack(pack_dir)
+        if valid:
+            pack_cell = f"{pack_name} [green]valid[/green]"
+        else:
+            pack_cell = f"{pack_name} [yellow]invalid[/yellow] ({err})"
+    table.add_row("Active UI pack", pack_cell)
 
     console.print(table)
     if not core_ok:
@@ -443,6 +463,58 @@ def theme_set(
     config.ui_theme = name
     saved = save_config(config, paths)
     console.print(f"[green]Activated[/green] theme '{name}' (saved to {saved})")
+
+
+@ui_app.command("list")
+def ui_list() -> None:
+    paths = get_paths()
+    config = load_config(paths)
+    packs = list_available_ui_packs(paths.ui_pack_dir)
+
+    table = Table(title="Available UI Packs")
+    table.add_column("Name")
+    table.add_column("Status")
+    table.add_column("Active")
+    table.add_column("Source")
+    for pack in packs:
+        status = "[green]valid[/green]" if pack.valid else f"[red]invalid[/red] ({pack.error})"
+        active = "[bold]yes[/bold]" if pack.name == config.ui_pack else "no"
+        source = str(pack.path) if pack.path else "(built-in)"
+        table.add_row(pack.name, status, active, source)
+    console.print(table)
+
+
+@ui_app.command("validate")
+def ui_validate(
+    name: str = typer.Argument(..., help="UI pack name to validate."),
+) -> None:
+    paths = get_paths()
+    pack_dir = paths.ui_pack_dir / name
+    valid, error = validate_ui_pack(pack_dir)
+    if valid:
+        console.print(f"[green]PASS[/green] {pack_dir}")
+    else:
+        console.print(f"[red]FAIL[/red] {pack_dir}: {error}")
+        raise typer.Exit(code=1)
+
+
+@ui_app.command("set")
+def ui_set(
+    name: str = typer.Argument(..., help="UI pack name to activate."),
+) -> None:
+    paths = get_paths()
+    config = load_config(paths)
+
+    if name != "default":
+        pack_dir = paths.ui_pack_dir / name
+        valid, error = validate_ui_pack(pack_dir)
+        if not valid:
+            console.print(f"[red]Cannot set UI pack '{name}': {error}[/red]")
+            raise typer.Exit(code=1)
+
+    config.ui_pack = name
+    saved = save_config(config, paths)
+    console.print(f"[green]Activated[/green] UI pack '{name}' (saved to {saved})")
 
 
 if __name__ == "__main__":

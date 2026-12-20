@@ -85,14 +85,22 @@ Use this exact structure. The `<!-- AUTO-SYNC:START -->` / `<!-- AUTO-SYNC:END -
 ## Step 3: UI Preference & LLM Endpoint
 
 1. Ask whether the user wants the **Default TUI** (fast, reliable, zero risk) or a **Custom Generated UI Theme** written to `packs/ui_theme/`. Custom themes load through `core/tui/theme_loader.py` and fall back to the Default UI automatically on any error.
-2. Configure the LLM endpoint for grading and Q&A:
+2. Optionally generate a **Modular UI Pack** in `packs/ui_pack/<pack_name>/` following `rules/UI_PACK_RULES.md`. UI packs replace the entire TUI interface while still using the platform runtime. Manage them with:
+
+```bash
+level-up ui list
+level-up ui validate <pack_name>
+level-up ui set <pack_name>
+```
+
+3. Configure the LLM endpoint for grading and Q&A:
 
 ```bash
 level-up config
 ```
 
 Supported backends: local OpenAI-compatible server (Ollama, llama.cpp, vLLM), cloud API (OpenRouter, Gemini, Anthropic), or none. With no endpoint configured, `rubric_llm` falls back to Self-Audit Mode.
-3. List available themes with `level-up theme list`, validate a specific theme with `level-up theme validate <name>`, and activate it with `level-up theme set <name>`.
+4. List available themes with `level-up theme list`, validate a specific theme with `level-up theme validate <name>`, and activate it with `level-up theme set <name>`.
 
 ## Step 4: Campaign Generation
 

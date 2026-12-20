@@ -154,6 +154,38 @@ ModalScreen > VerticalScroll {
     padding: 1 2;
     margin: 2 4;
 }
+
+#menu-grid {
+    grid-size: 2;
+    grid-gutter: 1 2;
+    height: auto;
+}
+
+.quest-section-header {
+    color: #94A3B8;
+    padding: 1 0 0 0;
+    margin: 1 0 0 0;
+}
+
+#settings-body {
+    padding: 1 2;
+}
+
+.settings-section {
+    margin: 1 0;
+    padding: 1 0;
+}
+
+Input {
+    background: #13161B;
+    color: #F1F5F9;
+    border: solid #232830;
+}
+
+.campaign-entry {
+    margin: 0 0 1 0;
+    padding: 0 1;
+}
 """
 
 

@@ -29,6 +29,9 @@ class CampaignSpec(BaseModel):
     tracks: list[TrackSpec]
     sources: list[str] = Field(default_factory=list)
     disclaimer: str | None = None
+    quest_type: Literal["main", "side", "demo"] = "main"
+    language: str = "en"
+    ui_pack: str | None = None
 
 
 class EvaluatorSpec(BaseModel):

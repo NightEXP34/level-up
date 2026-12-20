@@ -73,7 +73,11 @@ Never generate a 3–4 stage "toy" campaign for a real learner unless the user e
 
 Author multi-month campaigns in cohesive track-by-track batches (3–4 stages per batch), validating each batch incrementally, and finish with `level-up validate --all --self-test`.
 
-## 7. Required File Structures
+## 7. Absolute-Zero Scaffolding Rule
+
+When a learner starts from zero in programming, early stages (Act 0-1) must use plain top-level scripts verified via `stdout` or module-level variables. Never force `def`, type annotations, `raise NotImplementedError`, or `class` before those concepts are taught in the curriculum. The first stages should feel like guided discovery, not formal software engineering.
+
+## 8. Required File Structures
 
 All packs must validate against `core/schemas/campaign.py`.
 
@@ -85,12 +89,17 @@ title: "ML & Computer Architecture Foundations"
 domain: "computer_science"          # computer_science, biology, accounting, pharmacy, aerospace, ...
 risk_level: "standard"              # standard | high_risk
 grounding_tier: "tier_1_web"        # tier_1_web | tier_2_local_docs | tier_3_base_only
+quest_type: "main"                  # main | side | demo
+language: "en"                      # ISO 639-1 code; personal campaigns use learner's preferred language from state/LEARNER_STATE.md
+ui_pack: null                       # optional: name of UI pack in packs/ui_pack/ (null = default)
 version: "1.0.0"
 description: "Hands-on fundamentals bridging Python, systems architecture, and ML hardware utilization."
 tracks:
   - id: "core"
     name: "Core Fundamentals"
 ```
+
+Personal generated campaigns should use the learner's preferred language from `state/LEARNER_STATE.md` (while public repo docs and engine code stay in English).
 
 ### `stage.yaml`
 

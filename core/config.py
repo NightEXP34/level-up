@@ -23,6 +23,7 @@ class AppConfig(BaseModel):
     llm: LLMConfig = LLMConfig()
     editor: str | None = None
     ui_theme: str = "default"
+    ui_pack: str = "default"
     active_campaign: str | None = None
 
 
@@ -40,6 +41,11 @@ class ProjectPaths:
     campaigns_dir: Path
     ui_theme_dir: Path
     references_dir: Path
+    ui_pack_dir: Path | None = None
+
+    def __post_init__(self) -> None:
+        if self.ui_pack_dir is None:
+            object.__setattr__(self, "ui_pack_dir", self.packs_dir / "ui_pack")
 
 
 def resolve_project_root(explicit_root: Path | None = None) -> Path:
@@ -68,12 +74,13 @@ def get_paths(root: Path | None = None) -> ProjectPaths:
         packs_dir=packs_dir,
         campaigns_dir=packs_dir / "campaigns",
         ui_theme_dir=packs_dir / "ui_theme",
+        ui_pack_dir=packs_dir / "ui_pack",
         references_dir=root / "references",
     )
 
 
 def ensure_state_dirs(paths: ProjectPaths) -> None:
-    for directory in (paths.state_dir, paths.workspace_dir, paths.packs_dir, paths.campaigns_dir):
+    for directory in (paths.state_dir, paths.workspace_dir, paths.packs_dir, paths.campaigns_dir, paths.ui_pack_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
 
@@ -94,6 +101,7 @@ def load_config(paths: ProjectPaths | None = None) -> AppConfig:
         "LEVEL_UP_LLM_MODEL": ("llm", "model"),
         "LEVEL_UP_EDITOR": ("editor", None),
         "LEVEL_UP_UI_THEME": ("ui_theme", None),
+        "LEVEL_UP_UI_PACK": ("ui_pack", None),
     }
     for env_name, (field, subfield) in env_map.items():
         value = os.environ.get(env_name)

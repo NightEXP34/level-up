@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from core.config import AppConfig, ProjectPaths, ensure_state_dirs, get_paths, load_config
+from typing import TYPE_CHECKING
+
+from core.config import AppConfig, ProjectPaths, ensure_state_dirs, get_paths, load_config, save_config
 from core.db.models import MasteryDB
 from core.db.state_sync import sync_learner_state
 from core.engines.progression import ProgressionEngine
@@ -12,10 +14,14 @@ from core.tui.screens.daily import DailyMissionScreen
 from core.tui.screens.home import HomeScreen
 from core.tui.screens.qa import QAScreen
 from core.tui.screens.roguelike import RoguelikeScreen
+from core.tui.screens.settings import SettingsScreen
 from core.tui.screens.stage_map import StageMapScreen
 from core.tui.screens.workspace import WorkspaceScreen
 from core.tui.theme_loader import DEFAULT_CSS, load_theme_css
 from textual.app import App
+
+if TYPE_CHECKING:
+    from core.runtime import LevelUpRuntime
 
 
 class LevelUpApp(App):
@@ -27,10 +33,12 @@ class LevelUpApp(App):
         self,
         paths: ProjectPaths | None = None,
         config: AppConfig | None = None,
+        runtime: "LevelUpRuntime | None" = None,
     ) -> None:
         self.paths = paths or get_paths()
         ensure_state_dirs(self.paths)
         self.config = config or load_config(self.paths)
+        self.runtime = runtime
         self.db = MasteryDB(self.paths.db_path)
         self.db.initialize()
         self.campaigns: dict[str, LoadedCampaign] = {
@@ -80,6 +88,22 @@ class LevelUpApp(App):
 
     def open_roguelike(self) -> None:
         self.push_screen(RoguelikeScreen())
+
+    def open_settings(self) -> None:
+        self.push_screen(SettingsScreen())
+
+    def apply_theme(self, theme_name: str) -> None:
+        css, warning = load_theme_css(self.paths.ui_theme_dir, theme_name)
+        self.config.ui_theme = theme_name
+        save_config(self.config, self.paths)
+        self.stylesheet.source.clear()
+        self.stylesheet.add_source(css, read_from=f"theme:{theme_name}")
+        self.stylesheet.parse()
+        self.refresh_css()
+        if warning:
+            self.notify(warning, severity="warning")
+        else:
+            self.notify(f"Theme set to '{theme_name}'.", severity="information")
 
     def sync_state(self) -> None:
         sync_learner_state(self.db, self.paths.learner_state_path)
