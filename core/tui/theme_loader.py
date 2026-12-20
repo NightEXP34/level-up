@@ -14,13 +14,15 @@ Screen {
 Header {
     background: #13161B;
     color: #F1F5F9;
-    border: solid #232830;
+    border: none;
+    height: 1;
 }
 
 Footer {
     background: #13161B;
     color: #94A3B8;
-    border: solid #232830;
+    border: none;
+    height: 1;
 }
 
 Static, Label {
@@ -64,11 +66,13 @@ Button.-disabled {
     border: solid #232830;
     padding: 1 2;
     margin: 1 0;
+    height: auto;
 }
 
 ProgressBar {
     height: 1;
-    border: solid #232830;
+    border: none;
+    width: 1fr;
     background: #0C0D10;
 }
 
@@ -156,8 +160,20 @@ ModalScreen > VerticalScroll {
 }
 
 #menu-grid {
-    grid-size: 2;
+    grid-size: 2 3;
+    grid-rows: 3;
     grid-gutter: 1 2;
+    height: auto;
+    margin: 1 0;
+}
+
+#menu-grid > Button {
+    width: 1fr;
+    height: 3;
+    margin: 0;
+}
+
+#stats-strip {
     height: auto;
 }
 

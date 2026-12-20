@@ -162,6 +162,60 @@ class TestTextualAppNavigation:
             assert app.screen.__class__.__name__ == "StageMapScreen"
 
 
+class TestHomeLayoutGeometry:
+    @pytest.mark.asyncio
+    async def test_home_layout_geometry(self, tmp_path):
+        _make_project(tmp_path)
+        paths = get_paths(root=tmp_path)
+        app = LevelUpApp(paths=paths)
+
+        async with app.run_test(size=(120, 40)) as pilot:
+            await pilot.pause()
+
+            assert len(app.screen_stack) == 2
+            assert type(app.screen).__name__ == "HomeScreen"
+
+            from textual.widgets import Button, Footer, Header
+
+            menu_grid = app.screen.query_one("#menu-grid")
+            buttons = menu_grid.query(Button)
+            for btn in buttons:
+                assert btn.region.height >= 3, f"Button {btn.id} height {btn.region.height} < 3"
+                assert btn.region.width >= 20, f"Button {btn.id} width {btn.region.width} < 20"
+
+            stats_strip = app.screen.query_one("#stats-strip")
+            assert stats_strip.region.height <= 14, (
+                f"stats-strip height {stats_strip.region.height} > 14 (too tall)"
+            )
+
+            header = app.screen.query_one(Header)
+            footer = app.screen.query_one(Footer)
+            assert header.region.height >= 1
+            assert footer.region.height >= 1
+
+    @pytest.mark.asyncio
+    async def test_subclass_make_home_screen_no_double_push(self, tmp_path):
+        _make_project(tmp_path)
+        paths = get_paths(root=tmp_path)
+
+        from textual.screen import Screen
+
+        class CustomHomeScreen(Screen):
+            pass
+
+        class SubclassedApp(LevelUpApp):
+            def make_home_screen(self):
+                return CustomHomeScreen()
+
+        app = SubclassedApp(paths=paths)
+
+        async with app.run_test(size=(120, 40)) as pilot:
+            await pilot.pause()
+
+            assert len(app.screen_stack) == 2
+            assert type(app.screen).__name__ == "CustomHomeScreen"
+
+
 class TestCLIUICommands:
     def test_ui_list(self, tmp_path, monkeypatch):
         _make_project(tmp_path)

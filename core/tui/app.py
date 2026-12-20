@@ -19,6 +19,7 @@ from core.tui.screens.stage_map import StageMapScreen
 from core.tui.screens.workspace import WorkspaceScreen
 from core.tui.theme_loader import DEFAULT_CSS, load_theme_css
 from textual.app import App
+from textual.screen import Screen
 
 if TYPE_CHECKING:
     from core.runtime import LevelUpRuntime
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
 class LevelUpApp(App):
     TITLE = "level-up"
     CSS = DEFAULT_CSS
+    PACK_CSS: str = ""
     BINDINGS = [("q", "quit", "Quit")]
 
     def __init__(
@@ -45,8 +47,8 @@ class LevelUpApp(App):
             c.spec.slug: c for c in discover_campaigns(self.paths.campaigns_dir)
         }
         css, self.theme_warning = load_theme_css(self.paths.ui_theme_dir, self.config.ui_theme)
-        if css != DEFAULT_CSS:
-            self.CSS = css
+        final_css = css + ("\n" + self.PACK_CSS if self.PACK_CSS else "")
+        self.CSS = final_css
         super().__init__()
 
         profile = self.db.get_global_profile()
@@ -96,8 +98,9 @@ class LevelUpApp(App):
         css, warning = load_theme_css(self.paths.ui_theme_dir, theme_name)
         self.config.ui_theme = theme_name
         save_config(self.config, self.paths)
+        final_css = css + ("\n" + self.PACK_CSS if self.PACK_CSS else "")
         self.stylesheet.source.clear()
-        self.stylesheet.add_source(css, read_from=f"theme:{theme_name}")
+        self.stylesheet.add_source(final_css, read_from=f"theme:{theme_name}")
         self.stylesheet.parse()
         self.refresh_css()
         if warning:
@@ -108,7 +111,10 @@ class LevelUpApp(App):
     def sync_state(self) -> None:
         sync_learner_state(self.db, self.paths.learner_state_path)
 
+    def make_home_screen(self) -> Screen:
+        return HomeScreen()
+
     def on_mount(self) -> None:
-        self.push_screen(HomeScreen())
+        self.push_screen(self.make_home_screen())
         if self.theme_warning:
             self.notify(self.theme_warning, severity="warning")

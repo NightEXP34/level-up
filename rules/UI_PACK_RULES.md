@@ -83,6 +83,12 @@ If both checks pass, activate the pack:
 level-up ui set <pack_name>
 ```
 
+## Textual 8.x Layout & Subclassing Guardrails
+
+- Override `make_home_screen()` instead of `on_mount()` (Textual dispatches `on_mount()` across the entire MRO, causing double-push).
+- Put pack styles in `PACK_CSS = "..."` class attribute on `LevelUpApp` subclasses so `ui_theme` does not overwrite them.
+- Always set `height: auto;` on `Vertical` cards/panels, `grid-rows: 3;` on `Button` grids, and `border: none; height: 1;` on `Header`, `Footer`, and `ProgressBar`.
+
 ## Guaranteed Safety
 
 `core/tui/ui_loader.py` automatically falls back to the Default TUI on any error during pack loading. If a pack crashes at startup, has a syntax error, or returns a non-App object, the platform prints a warning and launches the built-in interface. Learners never get stuck with a broken UI.
