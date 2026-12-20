@@ -1,0 +1,16 @@
+id: "stage_03_tradeoff_memo"
+title: "Backpressure Trade-Off Memo"
+track: "architecture"
+prerequisites: ["stage_01_ring_buffer"]
+concepts: ["backpressure", "drop_vs_block", "system_tradeoffs"]
+difficulty: 3
+xp_reward: 140
+confidence: "high"
+evaluator:
+  type: "rubric_llm"
+hints:
+  tier_1: "Ask what each workload loses when data is dropped. A telemetry counter can tolerate gaps; a financial ledger cannot lose a single transaction."
+  tier_2: "Blocking pushes the problem upstream: the producer slows down (backpressure) and memory stays bounded, but latency grows and producers may time out. Dropping keeps latency flat but loses data. Which failure mode is acceptable depends on what the data means."
+  tier_3: "Structure your memo as: (1) telemetry collector: drop newest or oldest, bounded memory, gaps acceptable; (2) financial ledger: block or spill to durable storage, never drop; (3) name the trade explicitly: bounded memory and predictable latency vs data completeness."
+boss_gate:
+  enabled: false

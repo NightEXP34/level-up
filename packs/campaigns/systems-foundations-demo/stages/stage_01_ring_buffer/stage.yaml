@@ -1,0 +1,23 @@
+id: "stage_01_ring_buffer"
+title: "Ring Buffer Implementation"
+track: "core"
+prerequisites: []
+concepts: ["ring_buffer", "modulo_indexing", "bounded_memory"]
+difficulty: 2
+xp_reward: 150
+confidence: "high"
+evaluator:
+  type: "code_runner"
+  entrypoint: "tests/test_ring_buffer.py"
+  timeout_seconds: 15
+visual_assets:
+  - path: "assets/ring_buffer_layout.png"
+    caption: "Fixed-capacity ring buffer with head/tail wrap-around pointers"
+hints:
+  tier_1: "Think about what two indices you need to track. One marks where to read next, the other where to write next. What happens to each index when it reaches the last slot?"
+  tier_2: "Use modulo arithmetic to wrap indices: after writing to slot i, set tail = (tail + 1) % capacity. The same trick applies to head on pop. is_full can be detected when the next write would land on head."
+  tier_3: "Skeleton: keep self._data = [None] * capacity, self._head = 0, self._tail = 0, self._count = 0. push: if is_full raise OverflowError; else store at _tail, advance _tail mod capacity, increment _count. pop: if is_empty raise IndexError; else read at _head, advance _head mod capacity, decrement _count."
+boss_gate:
+  enabled: true
+  prompt: "In 2-4 sentences, explain why a fixed-capacity ring buffer avoids per-item heap allocation and list-shifting overhead compared to popping from index 0 of a dynamic array."
+  ground_truth: "ground_truth.md"

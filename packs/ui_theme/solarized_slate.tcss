@@ -1,0 +1,60 @@
+Screen {
+    background: #1A2332;
+    color: #E8F1F2;
+}
+
+Header {
+    background: #0F1419;
+    color: #E8F1F2;
+    border: solid #2D3E50;
+}
+
+Footer {
+    background: #0F1419;
+    color: #94A3B8;
+    border: solid #2D3E50;
+}
+
+Button {
+    background: #1E2B3A;
+    color: #E8F1F2;
+    border: solid #2D3E50;
+    margin: 0 1 1 0;
+    min-width: 28;
+    height: 3;
+}
+
+Button:hover {
+    border: solid #2DD4BF;
+    background: #243447;
+}
+
+Button:focus {
+    border: solid #2DD4BF;
+}
+
+Button.-active {
+    border: solid #2DD4BF;
+    background: #1A3A3F;
+}
+
+.panel {
+    background: #1E2B3A;
+    border: solid #2D3E50;
+    padding: 1 2;
+    margin: 1 0;
+}
+
+TextArea {
+    background: #0F1419;
+    color: #E8F1F2;
+    border: solid #2D3E50;
+}
+
+Static, Label {
+    color: #E8F1F2;
+}
+
+.dim, .secondary {
+    color: #94A3B8;
+}

@@ -1,0 +1,23 @@
+checks:
+  - type: numeric
+    field: total_latency_ms
+    expected: 21
+    tolerance: 0.01
+  - type: numeric
+    field: little_law_concurrency
+    expected: 5
+    tolerance: 0.01
+  - type: keywords
+    field: bottleneck_stage
+    keywords_all: ["fanout"]
+  - type: ordered_steps
+    field: lifecycle_order
+    expected: ["parse", "auth", "fanout", "aggregate", "respond"]
+  - type: mapping
+    field: stage_latencies_ms
+    expected:
+      parse: 2
+      auth: 3
+      fanout: 10
+      aggregate: 5
+      respond: 1

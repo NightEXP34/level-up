@@ -1,0 +1,18 @@
+slug: "systems-foundations-demo"
+title: "Systems & Thinking Foundations (Demo)"
+domain: "computer_science"
+risk_level: "standard"
+grounding_tier: "tier_3_base_only"
+version: "1.0.0"
+description: >
+  Starter demo cartridge that exercises all three evaluators (code_runner,
+  structured_check, rubric_llm), a branching DAG where Stage 1 unlocks both
+  Stage 2 and Stage 3, a Boss Gate explain-back on the ring buffer stage, and
+  a programmatically rendered visual concept card for the ring buffer layout.
+tracks:
+  - id: "core"
+    name: "Core Fundamentals"
+  - id: "performance"
+    name: "Latency & Throughput"
+  - id: "architecture"
+    name: "Design Trade-Offs"

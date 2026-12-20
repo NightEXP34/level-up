@@ -1,0 +1,17 @@
+id: "stage_02_latency_budget"
+title: "Latency Budget & Little's Law"
+track: "performance"
+prerequisites: ["stage_01_ring_buffer"]
+concepts: ["latency_budget", "little_law", "bottleneck_analysis"]
+difficulty: 2
+xp_reward: 120
+confidence: "high"
+evaluator:
+  type: "structured_check"
+  entrypoint: "tests/answer_key.yaml"
+hints:
+  tier_1: "Split the pipeline into serial segments (one at a time) and parallel segments (running concurrently). Only the longest parallel segment counts toward the critical path."
+  tier_2: "Critical path = sum of all serial stages + the slowest parallel stage. Little's Law: L = lambda * W, where W must be in seconds if lambda is per-second. Round the required concurrency up to a whole number."
+  tier_3: "Critical path: parse (2) + auth (3) + fanout (10, parallel workers all take 10ms so the segment costs 10) + aggregate (5) + respond (1) = 21 ms. Little's Law: L = 200 req/s * 0.021 s = 4.2, so 5 concurrent slots. The bottleneck is the longest single segment: fanout."
+boss_gate:
+  enabled: false

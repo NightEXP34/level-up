@@ -1,0 +1,6 @@
+# Fill in your answers. See prompt.md for the pipeline description.
+total_latency_ms: 0
+little_law_concurrency: 0
+bottleneck_stage: ""
+lifecycle_order: []
+stage_latencies_ms: {}

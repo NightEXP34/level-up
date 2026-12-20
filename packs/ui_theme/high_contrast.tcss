@@ -1,0 +1,70 @@
+Screen {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+Header {
+    background: #000000;
+    color: #FFFFFF;
+    border: solid #FFFFFF;
+}
+
+Footer {
+    background: #000000;
+    color: #FFFFFF;
+    border: solid #FFFFFF;
+}
+
+Button {
+    background: #000000;
+    color: #FFFFFF;
+    border: solid #FFFFFF;
+    margin: 0 1 1 0;
+    min-width: 28;
+    height: 3;
+}
+
+Button:hover {
+    border: solid #FFB800;
+    background: #1A1A1A;
+}
+
+Button:focus {
+    border: solid #FFB800;
+}
+
+Button.-active {
+    border: solid #FFB800;
+    background: #2A2000;
+}
+
+.panel {
+    background: #000000;
+    border: solid #FFFFFF;
+    padding: 1 2;
+    margin: 1 0;
+}
+
+TextArea {
+    background: #000000;
+    color: #FFFFFF;
+    border: solid #FFFFFF;
+}
+
+Static, Label {
+    color: #FFFFFF;
+}
+
+.dim, .secondary {
+    color: #CCCCCC;
+}
+
+.status-completed {
+    color: #FFB800;
+    background: #1A1400;
+}
+
+.status-unlocked {
+    color: #FFFFFF;
+    background: #1A1A1A;
+}
